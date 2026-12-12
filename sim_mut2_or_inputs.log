@@ -1,0 +1,30 @@
+VCD info: dumpfile results/waves.vcd opened for output.
+CASE|practice|T01|r=0 e=0 a=0 b=0|exp=0|obs=0|PASS
+CASE|practice|T02|r=0 e=0 a=0 b=1|exp=0|obs=0|PASS
+CASE|practice|T03|r=0 e=0 a=1 b=0|exp=0|obs=0|PASS
+CASE|practice|T04|r=0 e=0 a=1 b=1|exp=0|obs=0|PASS
+CASE|practice|T05|r=0 e=1 a=0 b=0|exp=0|obs=0|PASS
+CASE|practice|T06|r=0 e=1 a=0 b=1|exp=0|obs=1|FAIL
+CASE|practice|T07|r=0 e=1 a=1 b=0|exp=0|obs=1|FAIL
+CASE|practice|T08|r=0 e=1 a=1 b=1|exp=1|obs=1|PASS
+CASE|practice|T09|r=1 e=0 a=0 b=0|exp=0|obs=0|PASS
+CASE|practice|T10|r=1 e=0 a=0 b=1|exp=0|obs=0|PASS
+CASE|practice|T11|r=1 e=0 a=1 b=0|exp=0|obs=0|PASS
+CASE|practice|T12|r=1 e=0 a=1 b=1|exp=0|obs=0|PASS
+CASE|practice|T13|r=1 e=1 a=0 b=0|exp=0|obs=0|PASS
+CASE|practice|T14|r=1 e=1 a=0 b=1|exp=0|obs=0|PASS
+CASE|practice|T15|r=1 e=1 a=1 b=0|exp=0|obs=0|PASS
+CASE|practice|T16|r=1 e=1 a=1 b=1|exp=0|obs=0|PASS
+CASE|invalid|S01|exp=REJECT|obs=REJECTED(missing_field)|PASS
+CASE|invalid|S02|exp=REJECT|obs=REJECTED(out_of_range)|PASS
+CASE|invalid|S03|exp=REJECT|obs=REJECTED(missing_field)|PASS
+CASE|invalid|S04|exp=REJECT|obs=REJECTED(out_of_range)|PASS
+CASE|directed|D01|r=0 e=1 a=1 b=z|exp=x|obs=1|FAIL
+CASE|directed|D02|r=0 e=1 a=0 b=z|exp=0|obs=x|FAIL
+CASE|directed|D03|r=1 e=1 a=1 b=x|exp=0|obs=0|PASS
+CASE|directed|D04|r=0 e=0 a=1 b=x|exp=0|obs=0|PASS
+CASE|directed|D05|r=x e=1 a=1 b=1|exp=x|obs=x|PASS
+CASE|directed|D06|r=1 e=z a=1 b=1|exp=0|obs=0|PASS
+SUMMARY|practice_pass=14 practice_fail=2|invalid_rejected=4 invalid_accepted=0|directed_pass=4 directed_fail=2
+TB RESULT: FAIL
+tb/tb_digital_controller.v:144: $finish called at 230000 (1ps)

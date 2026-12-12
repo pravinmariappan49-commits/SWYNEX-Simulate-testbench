@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal input (practice-data.csv, 16 vectors)",16/16 observed outputs equal expected_output; output_y=1 only for T08,16/16 match; output_y=1 only for T08,PASS,results/observed_outputs.csv (source=practice); logs/sim_main.log
+T02,"Missing or empty input (synthetic-invalid.csv S01 empty field, S03 short row; plus directed D01-D02 undriven input_b=z)","S01,S03 rejected as missing_field and never driven; D01 -> x (not silently 0/1); D02 -> 0 (masked by a=0)",S01:REJECTED(missing_field); S03:REJECTED(missing_field); D01:x; D02:0,PASS,"results/observed_outputs.csv (source=invalid, directed); logs/sim_main.log"
+T03,"Constraint violation (documented constraint: every field present and 0/1) - S02 value 2, S04 value -1",Both rows rejected as out_of_range and never driven into the DUT,S02:REJECTED(out_of_range); S04:REJECTED(out_of_range),PASS,results/observed_outputs.csv (source=invalid); logs/sim_main.log
+T04,"Unknown/floating inputs, reset priority (directed D03-D06)","D03->0, D04->0, D05->x, D06->0",D03:0; D04:0; D05:x; D06:0,PASS,results/observed_outputs.csv (source=directed)
+T05,Mutation check: mut1_ignore_reset (reset ignored),Testbench reports TB RESULT: FAIL (fault detected),"TB RESULT: FAIL; failing cases: D03,D05,D06,T16",PASS,logs/sim_mut1_ignore_reset.log
+T06,Mutation check: mut2_or_inputs (OR instead of AND),Testbench reports TB RESULT: FAIL (fault detected),"TB RESULT: FAIL; failing cases: D01,D02,T06,T07",PASS,logs/sim_mut2_or_inputs.log
+T07,Mutation check: mut3_ignore_enable (enable ignored),Testbench reports TB RESULT: FAIL (fault detected),"TB RESULT: FAIL; failing cases: D04,T04",PASS,logs/sim_mut3_ignore_enable.log
